@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>As Yazılım — Aykut SURAL | Kurumsal Yazılım & Uygulama Stüdyosu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%2305080f' stroke='%2310b981' stroke-width='3'/%3E%3Cpath d='M 28 38 A 36 36 0 0 1 78 26' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M 92 82 A 36 36 0 0 1 42 94' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cg transform='rotate(-8 60 60)'%3E%3Ctext x='58' y='74' font-family='Arial Black, Impact, sans-serif' font-weight='900' font-size='48' fill='%23ffffff' text-anchor='middle' letter-spacing='-3'%3EAS%3C/text%3E%3C/g%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #060a12; color: #f8fafc; }
+    .glass { background: rgba(6, 10, 18, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Üst Menü (Admin Butonu Gizlendi) -->
+  <header class="sticky top-0 z-40 glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <button onclick="navigate('home')" class="flex items-center gap-3 shrink-0 text-left group">
+        <div id="brandLogoContainer" class="w-11 h-11 rounded-full shrink-0 group-hover:scale-105 transition-transform"></div>
+        <div class="leading-tight whitespace-nowrap">
+          <span id="headerBrandName" class="block text-lg font-extrabold text-white">As Yazılım</span>
+          <span id="headerFounderName" class="block text-[11px] font-semibold tracking-widest text-emerald-400 uppercase">AYKUT SURAL</span>
+        </div>
+      </button>
+
+      <!-- Dinamik Masaüstü Menü -->
+      <nav id="desktopNav" class="hidden lg:flex items-center gap-7 text-sm font-medium shrink-0"></nav>
+
+      <!-- Mobil Menü Butonu -->
+      <button onclick="toggleMobileNav()" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 shrink-0" aria-label="Menü">
+        ☰
+      </button>
+    </div>
+    <div id="mobileNav" class="hidden lg:hidden border-t border-slate-800 bg-[#080d18] px-6 py-4 space-y-2"></div>
+  </header>
+
+  <!-- Ana İçerik Alanı (Sayfa Bazlı) -->
+  <main id="pageContainer" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12"></main>
+
+  <!-- Footer (Admin Linki Gizlendi) -->
+  <footer class="border-t border-slate-800/80 bg-[#05080f] py-8 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <strong id="footerBrand" class="text-white">As Yazılım — Aykut SURAL</strong> • <span id="footerDomain">asyazilim.xyz</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button onclick="navigate('legal')" class="hover:text-emerald-400 transition-colors">Gizlilik & Yasal</button>
+        <button onclick="navigate('contact')" class="hover:text-emerald-400 transition-colors">İletişim</button>
+        <span>© 2026 Tüm Hakları Saklıdır.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Giriş Modal (Sadece URL sonuna #admin veya #yonetim yazılınca açılır) -->
+  <div id="adminAuthModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0d1424] border border-slate-700 rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Yönetim Paneli Girişi</h3>
+        <button onclick="closeAdminAuth()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Site içeriklerini, menüleri ve uygulamaları düzenlemek için yönetici şifrenizi girin.</p>
+      <input id="adminPassInput" type="password" onkeydown="if(event.key==='Enter') loginAdmin()" placeholder="Yönetici Şifresi" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
+      <div id="adminAuthErr" class="hidden text-xs text-rose-400">Hatalı şifre girdiniz.</div>
+      <button onclick="loginAdmin()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Giriş Yap</button>
+    </div>
+  </div>
+
+  <!-- Tam Yetkili Admin CMS Modal -->
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#0b111e] border border-slate-700 rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 text-xs font-bold">CMS v2.0</span>
+          <h2 class="text-base sm:text-lg font-bold text-white">As Yazılım İçerik Yönetim Sistemi</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportConfig()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">JSON Yedek İndir</button>
+          <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 cursor-pointer">
+            Yedek Yükle <input type="file" accept=".json" onchange="importConfig(event)" class="hidden" />
+          </label>
+          <button onclick="closeAdminPanel()" class="ml-2 px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 text-xs font-bold">Kapat ✕</button>
+        </div>
+      </div>
+
+      <!-- Admin Sekmeler -->
+      <div class="flex overflow-x-auto border-b border-slate-800 bg-slate-950/60 px-4 gap-2 text-xs font-semibold">
+        <button onclick="switchAdminTab('general')" class="admin-tab px-4 py-3 border-b-2 border-emerald-500 text-emerald-400 whitespace-nowrap" data-tab="general">1. Genel & Marka</button>
+        <button onclick="switchAdminTab('pages')" class="admin-tab px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="pages">2. Menüler & Sayfalar</button>
+        <button onclick="switchAdminTab('apps')" class="admin-tab px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="apps">3. Uygulamalar</button>
+        <button onclick="switchAdminTab('legal')" class="admin-tab px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="legal">4. Gizlilik & Yasal</button>
+        <button onclick="switchAdminTab('messages')" class="admin-tab px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="messages">5. Gelen Mesajlar</button>
+      </div>
+
+      <div id="adminTabContent" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+    </div>
+  </div>
+
+  <script>
+    const AS_CUSTOM_SVG = `
+      <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="57" fill="#05080f" stroke="#10b981" stroke-width="3"/>
+        <path d="M 27 42 A 37 37 0 0 1 80 25" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 93 78 A 37 37 0 0 1 40 95" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        <g transform="rotate(-8 60 60)">
+          <text x="58" y="75" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="48" fill="#ffffff" text-anchor="middle" letter-spacing="-3">AS</text>
+        </g>
+      </svg>`;
+
+    const DEFAULT_STATE = {
+      password: 'admin123',
+      brandName: 'As Yazılım',
+      founderName: 'Aykut SURAL',
+      domain: 'asyazilim.xyz',
+      email: 'destek@asyazilim.xyz',
+      heroBadge: 'asyazilim.xyz — Mobil & Masaüstü Geliştirme Stüdyosu',
+      heroTitle: 'Mobil ve Masaüstü Platformlar İçin Akıllı Yazılım Çözümleri',
+      heroSubtitle: 'Aykut SURAL liderliğinde kurulan As Yazılım; Android, iOS ve masaüstü işletim sistemleri için yüksek performanslı, güvenli ve günlük hayatı kolaylaştıran modern uygulamalar geliştirir.',
+      aboutTitle: 'Hakkımızda & Geliştirici Vizyonu',
+      aboutText: 'As Yazılım, kullanıcı odaklı mobil ve masaüstü uygulamalar geliştirmek amacıyla Aykut SURAL tarafından kurulmuştur. Amacımız; karmaşık iş süreçlerini basitleştiren, veri gizliliğine saygılı ve yüksek hızlı yazılımlar üretmektir.',
+      menus: [
+        { id: 'home', label: 'Ana Sayfa', visible: true },
+        { id: 'apps', label: 'Uygulamalarımız', visible: true },
+        { id: 'about', label: 'Hakkımızda', visible: true },
+        { id: 'legal', label: 'Gizlilik & Yasal', visible: true },
+        { id: 'contact', label: 'İletişim', visible: true }
+      ],
+      apps: [
+        {
+          id: 1,
+          name: 'As Akıllı Asistan',
+          category: 'Mobil',
+          version: 'v1.4.0',
+          desc: 'Günlük görevlerinizi ve notlarınızı çevrimdışı öncelikli güvenli altyapıyla yöneten mobil uygulama.',
+          storeUrl: 'https://play.google.com',
+          privacy: 'As Akıllı Asistan uygulaması kişisel verilerinizi cihazınızda yerel olarak saklar ve izniniz olmadan üçüncü taraflarla paylaşmaz.'
+        },
+        {
+          id: 2,
+          name: 'As Studio Araç Seti',
+          category: 'Masaüstü',
+          version: 'v2.1.0',
+          desc: 'Windows ve macOS sistemler için dosya otomasyonu ve hızlı medya dönüştürme sunan masaüstü yazılımı.',
+          storeUrl: '#',
+          privacy: 'As Studio Araç Seti tamamen yerel bilgisayarınızda çalışır; dosyalarınız hiçbir harici sunucuya yüklenmez.'
+        }
+      ],
+      generalPrivacy: 'As Yazılım (Aykut SURAL) olarak kullanıcı gizliliğine en üst düzeyde önem veriyoruz. Uygulamalarımız Google Play ve App Store gizlilik standartlarına tam uyumludur. Toplanan anonim teknik veriler yalnızca uygulama kararlılığını artırmak amacıyla kullanılır.',
+      termsText: 'As Yazılım tarafından sunulan tüm mobil ve masaüstü yazılımların fikri mülkiyet hakları Aykut SURAL’a aittir.',
+      messages: []
+    };
+
+    let state = JSON.parse(localStorage.getItem('as_yazilim_cms_v2')) || structuredClone(DEFAULT_STATE);
+    let currentPage = 'home';
+    let currentAdminTab = 'general';
+
+    function saveState() {
+      localStorage.setItem('as_yazilim_cms_v2', JSON.stringify(state));
+      renderShell();
+      renderPage();
+    }
+
+    function renderShell() {
+      document.getElementById('brandLogoContainer').innerHTML = AS_CUSTOM_SVG;
+      document.getElementById('headerBrandName').textContent = state.brandName;
+      document.getElementById('headerFounderName').textContent = state.founderName;
+      document.getElementById('footerBrand').textContent = `${state.brandName} — ${state.founderName}`;
+      document.getElementById('footerDomain').textContent = state.domain;
+
+      const visibleMenus = state.menus.filter(m => m.visible);
+      const desktopNav = document.getElementById('desktopNav');
+      const mobileNav = document.getElementById('mobileNav');
+
+      desktopNav.innerHTML = visibleMenus.map(m => `
+        <button onclick="navigate('${m.id}')" class="whitespace-nowrap transition-colors ${currentPage === m.id ? 'text-emerald-400 font-bold' : 'text-slate-300 hover:text-white'}">
+          ${m.label}
+        </button>
+      `).join('');
+
+      mobileNav.innerHTML = visibleMenus.map(m => `
+        <button onclick="navigate('${m.id}'); toggleMobileNav()" class="block w-full text-left py-2 text-sm ${currentPage === m.id ? 'text-emerald-400 font-bold' : 'text-slate-300'}">
+          ${m.label}
+        </button>
+      `).join('');
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    }
+
+    function navigate(pageId) {
+      currentPage = pageId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderShell();
+      renderPage();
+    }
+
+    function renderPage() {
+      const container = document.getElementById('pageContainer');
+      if (currentPage === 'home') {
+        container.innerHTML = `
+          <div class="space-y-16">
+            <section class="rounded-3xl bg-gradient-to-br from-[#0d1424] to-[#080d18] border border-slate-800 p-8 sm:p-14 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold">
+                ${state.heroBadge}
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight max-w-3xl">${state.heroTitle}</h1>
+              <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">${state.heroSubtitle}</p>
+              <div class="flex flex-wrap gap-4 pt-2">
+                <button onclick="navigate('apps')" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Uygulamaları İncele</button>
+                <button onclick="navigate('contact')" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm">Destek & İletişim</button>
+              </div>
+            </section>
+
+            <section>
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white">Öne Çıkan Uygulamalar</h2>
+                <button onclick="navigate('apps')" class="text-xs font-semibold text-emerald-400 hover:underline">Tümünü Gör →</button>
+              </div>
+              <div class="grid md:grid-cols-2 gap-6">
+                ${state.apps.slice(0, 4).map(app => `
+                  <div class="rounded-2xl bg-[#0d1424] border border-slate-800 p-6 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-semibold">${app.category}</span>
+                        <span class="text-xs font-mono text-slate-500">${app.version}</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-white mb-2">${app.name}</h3>
+                      <p class="text-sm text-slate-400 mb-4">${app.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-800/80 text-xs">
+                      <a href="${app.storeUrl}" target="_blank" class="text-emerald-400 font-semibold hover:underline">Mağaza / İndir ↗</a>
+                      <button onclick="navigate('legal')" class="text-slate-400 hover:text-white">Gizlilik Politikası</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      } else if (currentPage === 'apps') {
+        container.innerHTML = `
+          <div class="space-y-8">
+            <div>
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">YAZILIM PORTFÖYÜ</span>
+              <h1 class="text-3xl font-extrabold text-white mt-1">Tüm Mobil ve Masaüstü Uygulamalarımız</h1>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${state.apps.map(app => `
+                <div class="rounded-2xl bg-[#0d1424] border border-slate-800 p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-semibold">${app.category}</span>
+                      <span class="text-xs font-mono text-slate-400">${app.version}</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">${app.name}</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">${app.desc}</p>
+                  </div>
+                  <div class="pt-4 border-t border-slate-800 space-y-2.5">
+                    <a href="${app.storeUrl}" target="_blank" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Uygulamaya Git</a>
+                    <button onclick="navigate('legal')" class="block w-full text-center text-xs text-slate-400 hover:text-emerald-400">Gizlilik Politikası</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (currentPage === 'about') {
+        container.innerHTML = `
+          <div class="max-w-3xl space-y-6">
+            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">KURUMSAL</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white">${state.aboutTitle}</h1>
+            <div class="rounded-2xl bg-[#0d1424] border border-slate-800 p-8 space-y-4 text-slate-300 leading-relaxed">
+              <p>${state.aboutText}</p>
+              <div class="pt-4 border-t border-slate-800 grid sm:grid-cols-2 gap-4 text-xs">
+                <div><span class="text-slate-500 block">Kurucu & Baş Geliştirici</span><strong class="text-white text-sm">${state.founderName}</strong></div>
+                <div><span class="text-slate-500 block">Resmi Alan Adı</span><strong class="text-emerald-400 text-sm">${state.domain}</strong></div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentPage === 'legal') {
+        container.innerHTML = `
+          <div class="max-w-4xl space-y-8">
+            <div>
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">MAĞAZA UYUMLULUĞU</span>
+              <h1 class="text-3xl font-extrabold text-white mt-1">Gizlilik Politikaları ve Kullanım Koşulları</h1>
+            </div>
+            <div class="rounded-2xl bg-[#0d1424] border border-slate-800 p-6 sm:p-8 space-y-4">
+              <h2 class="text-xl font-bold text-white">Genel Gizlilik Politikası</h2>
+              <p class="text-sm text-slate-300 leading-relaxed">${state.generalPrivacy}</p>
+            </div>
+            <div class="space-y-4">
+              <h2 class="text-xl font-bold text-white">Uygulama Bazlı Gizlilik Beyanları</h2>
+              ${state.apps.map(app => `
+                <div class="rounded-2xl bg-[#0d1424] border border-slate-800 p-6">
+                  <h3 class="font-bold text-emerald-400 mb-2">${app.name} (${app.category})</h3>
+                  <p class="text-sm text-slate-300 leading-relaxed">${app.privacy}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="rounded-2xl bg-[#0d1424] border border-slate-800 p-6 sm:p-8 space-y-3">
+              <h2 class="text-xl font-bold text-white">Kullanım Koşulları</h2>
+              <p class="text-sm text-slate-300 leading-relaxed">${state.termsText}</p>
+            </div>
+          </div>
+        `;
+      } else if (currentPage === 'contact') {
+        container.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-6">
+            <div>
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">DESTEK</span>
+              <h1 class="text-3xl font-extrabold text-white mt-1">Bize Ulaşın</h1>
+              <p class="text-sm text-slate-400 mt-1">Doğrudan e-posta: <strong class="text-white">${state.email}</strong></p>
+            </div>
+            <form onsubmit="submitUserMessage(event)" class="rounded-2xl bg-[#0d1424] border border-slate-800 p-6 space-y-4">
+              <input id="msgName" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+              <input id="msgEmail" type="email" required placeholder="E-Posta Adresiniz" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+              <textarea id="msgBody" rows="4" required placeholder="Mesajınız..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"></textarea>
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Gönder</button>
+              <div id="msgSentAlert" class="hidden p-3 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs">Mesajınız başarıyla iletildi!</div>
+            </form>
+          </div>
+        `;
+      }
+    }
+
+    function submitUserMessage(e) {
+      e.preventDefault();
+      state.messages.unshift({
+        id: Date.now(),
+        name: document.getElementById('msgName').value,
+        email: document.getElementById('msgEmail').value,
+        body: document.getElementById('msgBody').value,
+        date: new Date().toLocaleString('tr-TR')
+      });
+      saveState();
+      document.getElementById('msgSentAlert').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Gizli URL (#admin veya #yonetim) Kontrolü
+    function checkAdminRoute() {
+      const hash = window.location.hash.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      if (hash === '#admin' || hash === '#yonetim' || params.get('admin') === '1') {
+        openAdminAuth();
+      }
+    }
+
+    window.addEventListener('hashchange', checkAdminRoute);
+
+    // Admin İşlemleri
+    function openAdminAuth() {
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
+    }
+    function closeAdminAuth() {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+      document.getElementById('adminAuthErr').classList.add('hidden');
+      clearAdminHash();
+    }
+    function clearAdminHash() {
+      if (window.location.hash === '#admin' || window.location.hash === '#yonetim') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+    function loginAdmin() {
+      const val = document.getElementById('adminPassInput').value;
+      if (val === state.password) {
+        document.getElementById('adminAuthModal').classList.add('hidden');
+        document.getElementById('adminAuthErr').classList.add('hidden');
+        document.getElementById('adminPassInput').value = '';
+        document.getElementById('adminPanelModal').classList.remove('hidden');
+        switchAdminTab('general');
+      } else {
+        document.getElementById('adminAuthErr').classList.remove('hidden');
+      }
+    }
+    function closeAdminPanel() {
+      document.getElementById('adminPanelModal').classList.add('hidden');
+      clearAdminHash();
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('border-emerald-500', 'text-emerald-400');
+          btn.classList.remove('border-transparent', 'text-slate-400');
+        } else {
+          btn.classList.remove('border-emerald-500', 'text-emerald-400');
+          btn.classList.add('border-transparent', 'text-slate-400');
+        }
+      });
+
+      const box = document.getElementById('adminTabContent');
+      if (tab === 'general') {
+        box.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="text-xs text-slate-400">Marka Adı</label><input id="admBrand" value="${state.brandName}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Kurucu Adı</label><input id="admFounder" value="${state.founderName}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Alan Adı</label><input id="admDomain" value="${state.domain}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Destek E-Posta</label><input id="admEmail" value="${state.email}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Yeni Admin Şifresi</label><input id="admPass" value="${state.password}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+          </div>
+          <button onclick="saveGeneral()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Genel Ayarları Kaydet</button>
+        `;
+      } else if (tab === 'pages') {
+        box.innerHTML = `
+          <div class="space-y-4">
+            <h3 class="font-bold text-white text-sm">Menü Görünürlüğü ve İsimleri</h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${state.menus.map((m, idx) => `
+                <div class="flex items-center gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <input type="checkbox" ${m.visible ? 'checked' : ''} onchange="state.menus[${idx}].visible = this.checked; saveState();" />
+                  <input value="${m.label}" onchange="state.menus[${idx}].label = this.value; saveState();" class="flex-1 bg-transparent text-sm text-white focus:outline-none" />
+                </div>
+              `).join('')}
+            </div>
+            <div><label class="text-xs text-slate-400">Ana Sayfa Başlık</label><input id="admHeroTitle" value="${state.heroTitle}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Ana Sayfa Açıklama</label><textarea id="admHeroSub" rows="2" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">${state.heroSubtitle}</textarea></div>
+            <div><label class="text-xs text-slate-400">Hakkımızda Metni</label><textarea id="admAbout" rows="3" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">${state.aboutText}</textarea></div>
+            <button onclick="savePages()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Sayfa İçeriklerini Kaydet</button>
+          </div>
+        `;
+      } else if (tab === 'apps') {
+        box.innerHTML = `
+          <div class="space-y-6">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+              <h4 class="text-xs font-bold text-emerald-400 uppercase">+ Yeni Uygulama Ekle</h4>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <input id="newAppName" placeholder="Uygulama Adı" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs" />
+                <select id="newAppCat" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+                  <option value="Mobil">Mobil</option>
+                  <option value="Masaüstü">Masaüstü</option>
+                </select>
+                <input id="newAppVer" placeholder="Sürüm (örn: v1.0.0)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs" />
+              </div>
+              <input id="newAppUrl" placeholder="Mağaza / İndirme Linki (https://...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs" />
+              <textarea id="newAppDesc" rows="2" placeholder="Kısa açıklama" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs"></textarea>
+              <textarea id="newAppPriv" rows="2" placeholder="Bu uygulamaya özel Gizlilik Politikası metni" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs"></textarea>
+              <button onclick="addNewApp()" class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs">Uygulamayı Ekle</button>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold text-slate-400 uppercase">Mevcut Uygulamalar (${state.apps.length})</h4>
+              ${state.apps.map((app, i) => `
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="font-bold text-white text-sm">${app.name} <span class="text-xs text-emerald-400">(${app.category} - ${app.version})</span></div>
+                    <div class="text-xs text-slate-400">${app.desc}</div>
+                  </div>
+                  <button onclick="deleteApp(${i})" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-semibold shrink-0">Sil</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'legal') {
+        box.innerHTML = `
+          <div class="space-y-4">
+            <div><label class="text-xs text-slate-400">Genel Gizlilik Politikası</label><textarea id="admGenPriv" rows="4" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">${state.generalPrivacy}</textarea></div>
+            <div><label class="text-xs text-slate-400">Kullanım Koşulları</label><textarea id="admTerms" rows="4" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">${state.termsText}</textarea></div>
+            <button onclick="saveLegal()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Yasal Metinleri Kaydet</button>
+          </div>
+        `;
+      } else if (tab === 'messages') {
+        box.innerHTML = state.messages.length === 0
+          ? `<div class="text-sm text-slate-400">Henüz iletişim formundan gelen bir mesaj yok.</div>`
+          : state.messages.map(m => `
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+                <div class="flex justify-between text-xs"><strong class="text-emerald-400">${m.name} (${m.email})</strong><span class="text-slate-500">${m.date}</span></div>
+                <p class="text-sm text-slate-300">${m.body}</p>
+              </div>
+            `).join('');
+      }
+    }
+
+    function saveGeneral() {
+      state.brandName = document.getElementById('admBrand').value;
+      state.founderName = document.getElementById('admFounder').value;
+      state.domain = document.getElementById('admDomain').value;
+      state.email = document.getElementById('admEmail').value;
+      state.password = document.getElementById('admPass').value;
+      saveState();
+      alert('Genel ayarlar kaydedildi.');
+    }
+
+    function savePages() {
+      state.heroTitle = document.getElementById('admHeroTitle').value;
+      state.heroSubtitle = document.getElementById('admHeroSub').value;
+      state.aboutText = document.getElementById('admAbout').value;
+      saveState();
+      alert('Sayfa içerikleri güncellendi.');
+    }
+
+    function addNewApp() {
+      const name = document.getElementById('newAppName').value.trim();
+      if (!name) return alert('Uygulama adı giriniz.');
+      state.apps.push({
+        id: Date.now(),
+        name,
+        category: document.getElementById('newAppCat').value,
+        version: document.getElementById('newAppVer').value || 'v1.0.0',
+        storeUrl: document.getElementById('newAppUrl').value || '#',
+        desc: document.getElementById('newAppDesc').value || '',
+        privacy: document.getElementById('newAppPriv').value || state.generalPrivacy
+      });
+      saveState();
+      switchAdminTab('apps');
+    }
+
+    function deleteApp(idx) {
+      state.apps.splice(idx, 1);
+      saveState();
+      switchAdminTab('apps');
+    }
+
+    function saveLegal() {
+      state.generalPrivacy = document.getElementById('admGenPriv').value;
+      state.termsText = document.getElementById('admTerms').value;
+      saveState();
+      alert('Yasal metinler güncellendi.');
+    }
+
+    function exportConfig() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'asyazilim-yedek.json';
+      a.click();
+    }
+
+    function importConfig(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state = JSON.parse(ev.target.result);
+        saveState();
+        switchAdminTab(currentAdminTab);
+        alert('Yedek başarıyla yüklendi.');
+      };
+      reader.readAsText(file);
+    }
+
+    renderShell();
+    renderPage();
+    checkAdminRoute();
+  </script>
+</body>
+</html>

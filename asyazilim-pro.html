@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>As Yazılım — Aykut SURAL | Kurumsal Yazılım & Uygulama Stüdyosu</title>
+  <meta name="description" content="İstanbul merkezli As Yazılım; özel mobil uygulamalar, web yönetim panelleri ve yapay zeka çözümleri geliştirir. Kod, sunucu ve mağaza hesapları ilk günden sizin adınıza açılır." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='58' fill='%2305080f' stroke='%2310b981' stroke-width='3'/%3E%3Cpath d='M 28 38 A 36 36 0 0 1 78 26' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M 92 82 A 36 36 0 0 1 42 94' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cg transform='rotate(-8 60 60)'%3E%3Ctext x='58' y='74' font-family='Arial Black, Impact, sans-serif' font-weight='900' font-size='48' fill='%23ffffff' text-anchor='middle' letter-spacing='-3'%3EAS%3C/text%3E%3C/g%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: { ink: '#05080f', card: '#0b1120' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #05080f; color: #f8fafc; }
+    .glass { background: rgba(5, 8, 15, 0.86); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .hero-glow { background: radial-gradient(58% 60% at 32% 0%, rgba(16,185,129,0.18) 0%, rgba(59,130,246,0.08) 46%, transparent 76%); }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(72% 62% at 50% 0%, #000 18%, transparent 86%);
+      mask-image: radial-gradient(72% 62% at 50% 0%, #000 18%, transparent 86%);
+    }
+    section[id], div[id="teklif"] { scroll-margin-top: 96px; }
+    .lift { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .lift:hover { transform: translateY(-4px); border-color: rgba(16,185,129,0.45); box-shadow: 0 20px 44px -24px rgba(16,185,129,0.55); }
+    .field { width: 100%; padding: 0.8rem 1rem; border-radius: 0.75rem; background: #05080f; border: 1px solid #1e293b; color: #f8fafc; font-size: 0.875rem; }
+    .field:focus { outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.12); }
+    .field::placeholder { color: #64748b; }
+    select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1rem; padding-right: 2.5rem; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- Üst Menü -->
+  <header class="sticky top-0 z-40 glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+      <button onclick="navigate('home')" class="flex items-center gap-3 shrink-0 text-left group">
+        <div id="brandLogoContainer" class="w-11 h-11 rounded-full shrink-0 group-hover:scale-105 transition-transform"></div>
+        <div class="leading-tight whitespace-nowrap">
+          <span id="headerBrandName" class="block text-lg font-extrabold text-white">As Yazılım</span>
+          <span id="headerFounderName" class="block text-[11px] font-semibold tracking-widest text-emerald-400 uppercase">AYKUT SURAL</span>
+        </div>
+      </button>
+
+      <!-- Dinamik Masaüstü Menü -->
+      <nav id="desktopNav" class="hidden lg:flex items-center gap-6 text-sm font-medium shrink-0"></nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="scrollToId('teklif')" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold whitespace-nowrap transition-colors">Ücretsiz Ön Görüşme</button>
+        <button onclick="toggleMobileNav()" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200" aria-label="Menü">☰</button>
+      </div>
+    </div>
+    <div id="mobileNav" class="hidden lg:hidden border-t border-slate-800 bg-[#080d18] px-6 py-4 space-y-2"></div>
+  </header>
+
+  <!-- Ana İçerik Alanı (Sayfa Bazlı) -->
+  <main id="pageContainer" class="flex-1 w-full"></main>
+
+  <!-- Kurumsal Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#05080f] pt-12 pb-7 mt-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid gap-10 md:grid-cols-3">
+      <!-- 1. Sütun: Marka -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div id="footerLogo" class="w-10 h-10 rounded-full shrink-0"></div>
+          <div class="leading-tight">
+            <strong id="footerBrand" class="block text-white text-sm">As Yazılım — Aykut SURAL</strong>
+            <span id="footerDomain" class="block text-[11px] text-emerald-400 font-semibold">asyazilim.xyz</span>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed max-w-xs">
+          İstanbul merkezli yazılım stüdyosu. Mobil uygulama, kurumsal web paneli ve yapay zeka otomasyonlarını uçtan uca geliştirip yayına alıyoruz.
+        </p>
+        <div class="flex flex-wrap gap-2 text-[10px] font-semibold text-slate-400">
+          <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">Google Play</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">App Store</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800">React Native / Expo</span>
+        </div>
+      </div>
+
+      <!-- 2. Sütun: Sayfalar & Hizmetler -->
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">Hizmetler</h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><button onclick="navigate('home')" class="hover:text-emerald-400 transition-colors text-left">Mobil Uygulama</button></li>
+            <li><button onclick="navigate('home')" class="hover:text-emerald-400 transition-colors text-left">Web &amp; Yönetim Paneli</button></li>
+            <li><button onclick="navigate('home')" class="hover:text-emerald-400 transition-colors text-left">Yapay Zeka &amp; Otomasyon</button></li>
+            <li><button onclick="scrollToId('surec')" class="hover:text-emerald-400 transition-colors text-left">Çalışma Süreci</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">Kurumsal</h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><button onclick="navigate('home')" class="hover:text-emerald-400 transition-colors text-left">Ürünlerimiz</button></li>
+            <li><button onclick="navigate('apps')" class="hover:text-emerald-400 transition-colors text-left">Tüm Uygulamalar</button></li>
+            <li><button onclick="navigate('about')" class="hover:text-emerald-400 transition-colors text-left">Hakkımızda</button></li>
+            <li><button onclick="navigate('legal')" class="hover:text-emerald-400 transition-colors text-left">Gizlilik &amp; Yasal</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Sütun: İletişim -->
+      <div class="space-y-3">
+        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3">İletişim</h4>
+        <a id="footerWa" href="#" target="_blank" rel="noopener" class="flex items-center gap-2.5 text-xs text-slate-300 hover:text-emerald-400 transition-colors">
+          <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">✆</span>
+          WhatsApp ile hızlı yaz
+        </a>
+        <a id="footerMail" href="#" class="flex items-center gap-2.5 text-xs text-slate-300 hover:text-emerald-400 transition-colors">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 flex items-center justify-center shrink-0">@</span>
+          <span id="footerEmail">destek@asyazilim.xyz</span>
+        </a>
+        <div class="flex items-center gap-2.5 text-xs text-slate-400">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 flex items-center justify-center shrink-0">⌖</span>
+          İstanbul, Türkiye
+        </div>
+        <div class="pt-2 flex flex-wrap gap-2">
+          <button onclick="navigate('legal')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300">Gizlilik Politikası</button>
+          <button onclick="navigate('legal')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-300">Kullanım Koşulları</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+      <span>© <span id="footerYear">2026</span> <span id="footerBrandBottom">As Yazılım</span> — Tüm hakları saklıdır.</span>
+      <span class="text-center sm:text-right">Kod, sunucu ve mağaza hesapları müşteri adına açılır.</span>
+    </div>
+  </footer>
+
+  <!-- Sabit WhatsApp Butonu -->
+  <a id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişime geç"
+     class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-[#25D366] text-slate-950 font-bold text-xs shadow-2xl shadow-emerald-900/40 hover:bg-[#1ebe5b] transition-all">
+    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.46s1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.07 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.71 2-1.4.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+      <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.8 9.8 0 0 0 4.69 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm0 17.9h-.01a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-3-.19-.31a8.06 8.06 0 0 1-1.24-4.24c0-4.48 3.65-8.12 8.13-8.12 2.17 0 4.21.85 5.74 2.38a8.06 8.06 0 0 1 2.38 5.75c0 4.48-3.65 8.05-8.13 8.05z"/>
+    </svg>
+    <span class="hidden sm:inline whitespace-nowrap">WhatsApp'tan Yaz</span>
+  </a>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold shadow-2xl"></div>
+
+  <!-- Örnek Çalışma Detay Modalı -->
+  <div id="exampleModal" onclick="if(event.target === this) closeExampleModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#0b111e] border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-800 bg-slate-900/90 flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <span id="exKicker" class="inline-block text-[10px] font-bold tracking-[0.16em] text-emerald-400 uppercase"></span>
+          <h3 id="exTitle" class="text-lg sm:text-xl font-extrabold text-white leading-tight mt-1"></h3>
+          <p id="exSubtitle" class="text-[11px] text-slate-400 mt-1"></p>
+        </div>
+        <button onclick="closeExampleModal()" class="shrink-0 w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm" aria-label="Kapat">✕</button>
+      </div>
+      <div id="exBody" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5"></div>
+      <div class="px-5 sm:px-6 py-4 border-t border-slate-800 bg-slate-950/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-[10.5px] text-slate-500 leading-snug max-w-sm">Bu bir örnek çalışma senaryosudur. Benzer bir projeyi sizin iş süreçlerinize göre kapsamlandırıp fiyatlandırıyoruz.</p>
+        <a id="exCta" href="#" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors">Benzer Projeyi Konuşalım</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Giriş Modal -->
+  <div id="adminAuthModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0d1424] border border-slate-700 rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Yönetim Paneli Girişi</h3>
+        <button onclick="closeAdminAuth()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Site içeriklerini, menüleri ve uygulamaları düzenlemek için şifrenizi girin. (Varsayılan: <code class="text-emerald-400">admin123</code>)</p>
+      <input id="adminPassInput" type="password" placeholder="Yönetici Şifresi" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-emerald-500" />
+      <div id="adminAuthErr" class="hidden text-xs text-rose-400">Hatalı şifre girdiniz.</div>
+      <button onclick="loginAdmin()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Giriş Yap</button>
+    </div>
+  </div>
+
+  <!-- Tam Yetkili Admin CMS Modal -->
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#0b111e] border border-slate-700 rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 text-xs font-bold">CMS v2.0</span>
+          <h2 class="text-base sm:text-lg font-bold text-white">As Yazılım İçerik Yönetim Sistemi</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportConfig()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">JSON Yedek İndir</button>
+          <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 cursor-pointer">
+            Yedek Yükle <input type="file" accept=".json" onchange="importConfig(event)" class="hidden" />
+          </label>
+          <button onclick="closeAdminPanel()" class="ml-2 px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 text-xs font-bold">Kapat ✕</button>
+        </div>
+      </div>
+
+      <!-- Admin Sekmeler -->
+      <div class="flex overflow-x-auto border-b border-slate-800 bg-slate-950/60 px-4 gap-2 text-xs font-semibold">
+        <button onclick="switchAdminTab('general')" class="admin-tab px-4 py-3 border-b-2 border-emerald-500 text-emerald-400 whitespace-nowrap" data-tab="general">1. Genel & Marka</button>
+        <button onclick="switchAdminTab('pages')" class="admin-tab px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="pages">2. Menüler & Sayfalar</button>
+        <button onclick="switchAdminTab('apps')" class="admin-tab px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="apps">3. Uygulamalar</button>
+        <button onclick="switchAdminTab('legal')" class="admin-tab px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="legal">4. Gizlilik & Yasal</button>
+        <button onclick="switchAdminTab('messages')" class="admin-tab px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap" data-tab="messages">5. Gelen Mesajlar</button>
+      </div>
+
+      <div id="adminTabContent" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+    </div>
+  </div>
+
+  <script>
+    const AS_CUSTOM_SVG = `
+      <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="57" fill="#05080f" stroke="#10b981" stroke-width="3"/>
+        <path d="M 27 42 A 37 37 0 0 1 80 25" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 93 78 A 37 37 0 0 1 40 95" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        <g transform="rotate(-8 60 60)">
+          <text x="58" y="75" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="48" fill="#ffffff" text-anchor="middle" letter-spacing="-3">AS</text>
+        </g>
+      </svg>`;
+
+    const DEFAULT_STATE = {
+      cmsVersion: 3,
+      password: 'admin123',
+      brandName: 'As Yazılım',
+      founderName: 'Aykut SURAL',
+      domain: 'asyazilim.xyz',
+      email: 'destek@asyazilim.xyz',
+      whatsapp: '905070082817',
+      heroBadge: 'İstanbul Merkezli • Mobil, Web & Yapay Zeka Stüdyosu',
+      heroTitle: 'İşletmeniz İçin Özel Mobil Uygulamalar, Web Panelleri ve Yapay Zeka Çözümleri',
+      heroSubtitle: 'Fikirden Google Play & App Store yayınına kadar uçtan uca modern yazılımlar geliştiriyoruz. Kod, sunucu ve mağaza hesapları ilk günden sizin adınıza açılır.',
+      aboutTitle: 'Hakkımızda & Geliştirici Vizyonu',
+      aboutText: 'As Yazılım, kullanıcı odaklı mobil, web ve yapay zeka ürünleri geliştirmek amacıyla Aykut SURAL tarafından İstanbul’da kurulmuştur. Amacımız; karmaşık iş süreçlerini basitleştiren, veri gizliliğine saygılı ve yüksek hızlı yazılımlar üretmektir.',
+      menus: [
+        { id: 'home', label: 'Ana Sayfa', visible: true },
+        { id: 'apps', label: 'Uygulamalarımız', visible: true },
+        { id: 'about', label: 'Hakkımızda', visible: true },
+        { id: 'legal', label: 'Gizlilik & Yasal', visible: true },
+        { id: 'contact', label: 'İletişim', visible: true }
+      ],
+      apps: [
+        {
+          id: 1,
+          name: 'FişMatik-AI',
+          category: 'Yapay Zeka & Finans',
+          platform: 'Android / Google Play',
+          version: 'v1.0.0',
+          desc: 'Fiş ve faturaları saniyeler içinde tarayan, KDV ve gider kalemlerini yapay zeka ile otomatik ayrıştırıp raporlayan mobil finans asistanı.',
+          storeUrl: 'https://play.google.com',
+          privacy: 'FişMatik-AI, taranan fiş ve fatura görsellerini yalnızca analiz amacıyla işler; görseller kalıcı olarak üçüncü taraflarla paylaşılmaz. Finansal kayıtlar kullanıcı hesabına bağlı olarak şifreli biçimde saklanır ve kullanıcı talebiyle silinebilir.'
+        },
+        {
+          id: 2,
+          name: 'As Akıllı Asistan',
+          category: 'Mobil',
+          platform: 'Android / iOS',
+          version: 'v1.4.0',
+          desc: 'Günlük görevlerinizi ve notlarınızı çevrimdışı öncelikli güvenli altyapıyla yöneten mobil uygulama.',
+          storeUrl: 'https://play.google.com',
+          privacy: 'As Akıllı Asistan uygulaması kişisel verilerinizi cihazınızda yerel olarak saklar ve izniniz olmadan üçüncü taraflarla paylaşmaz.'
+        },
+        {
+          id: 3,
+          name: 'As Studio Araç Seti',
+          category: 'Masaüstü',
+          platform: 'Windows / macOS',
+          version: 'v2.1.0',
+          desc: 'Windows ve macOS sistemler için dosya otomasyonu ve hızlı medya dönüştürme sunan masaüstü yazılımı.',
+          storeUrl: '#',
+          privacy: 'As Studio Araç Seti tamamen yerel bilgisayarınızda çalışır; dosyalarınız hiçbir harici sunucuya yüklenmez.'
+        }
+      ],
+      generalPrivacy: 'As Yazılım (Aykut SURAL) olarak kullanıcı gizliliğine en üst düzeyde önem veriyoruz. Uygulamalarımız Google Play ve App Store gizlilik standartlarına tam uyumludur. Toplanan anonim teknik veriler yalnızca uygulama kararlılığını artırmak amacıyla kullanılır.',
+      termsText: 'As Yazılım tarafından sunulan tüm mobil, web ve masaüstü yazılımların fikri mülkiyet hakları; proje teslimi sonrasında müşteri ile imzalanan sözleşme kapsamında devredilir. Kaynak kod, sunucu ve mağaza hesapları müşteri adına açılır.',
+      messages: []
+    };
+
+    function esc(v) {
+      return String(v === undefined || v === null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function normalizeState(raw) {
+      const d = structuredClone(DEFAULT_STATE);
+      const s = Object.assign(d, raw || {});
+      if (!Array.isArray(s.menus) || s.menus.length === 0) s.menus = d.menus;
+      if (!Array.isArray(s.apps)) s.apps = d.apps;
+      if (!Array.isArray(s.messages)) s.messages = [];
+      return s;
+    }
+
+    let state = normalizeState(JSON.parse(localStorage.getItem('as_yazilim_cms_v2')));
+
+    // Eski kayıtlara / yedeklere FişMatik-AI ürününü bir kez ekle
+    if (!state.cmsVersion || state.cmsVersion < 3) {
+      if (!state.apps.some(a => String(a.name || '').toLowerCase().indexOf('fişmatik') !== -1 || String(a.name || '').toLowerCase().indexOf('fismatik') !== -1)) {
+        state.apps.unshift(structuredClone(DEFAULT_STATE.apps[0]));
+      }
+      state.cmsVersion = DEFAULT_STATE.cmsVersion;
+      localStorage.setItem('as_yazilim_cms_v2', JSON.stringify(state));
+    }
+
+    // Yer tutucu WhatsApp numarasını bir kez gerçek numarayla değiştir
+    if (!state.whatsapp || state.whatsapp === '905000000000') {
+      state.whatsapp = DEFAULT_STATE.whatsapp;
+      localStorage.setItem('as_yazilim_cms_v2', JSON.stringify(state));
+    }
+
+    let currentPage = 'home';
+    let currentAdminTab = 'general';
+
+    function waLink(msg) {
+      const digits = String(state.whatsapp || '').replace(/\D/g, '');
+      const text = encodeURIComponent(msg || 'Merhaba, projem hakkında ücretsiz ön görüşme planlamak istiyorum.');
+      return 'https://wa.me/' + digits + '?text=' + text;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 4000);
+    }
+
+    /* ---------- HİZMET ALANLARI & ÖRNEK ÇALIŞMALAR ---------- */
+    const SERVICE_AREAS = [
+      {
+        exampleId: 'mobil',
+        icon: `<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4"/>`,
+        title: 'Mobil Uygulama Geliştirme',
+        desc: 'iOS ve Android platformları için tek kod tabanında (React Native / Expo) yüksek performanslı, modern arayüzlü ve mağaza standartlarına %100 uyumlu mobil uygulamalar.',
+        tags: ['MVP Geliştirme', 'Google Play & App Store Yayın Süreci', 'Bildirim & Ödeme Entegrasyonu']
+      },
+      {
+        exampleId: 'web',
+        icon: `<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>`,
+        title: 'Özel Web & Yönetim Panelleri',
+        desc: 'Hazır paketlere sığmayan iş süreçleriniz için size özel CRM, ön muhasebe, randevu, saha takip ve kurumsal yönetim panelleri.',
+        tags: ['Kurumsal Web Siteleri', 'Müşteri & Operasyon Panelleri', 'API & Veritabanı Mimarisi']
+      },
+      {
+        exampleId: 'ai',
+        icon: `<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/><circle cx="12" cy="12" r="2.6"/>`,
+        title: 'Yapay Zeka & Otomasyon Entegrasyonu',
+        desc: 'İşletmenizdeki manuel veri girişini ve tekrarlayan işleri azaltan akıllı belge okuma (OCR), yapay zeka asistanları ve iş akışı otomasyonları.',
+        tags: ['Belge & Fiş Analizi', 'Özel AI Asistanlar', 'Otomatik Raporlama Sistemleri']
+      }
+    ];
+
+    const SERVICE_EXAMPLES = [
+      {
+        id: 'mobil',
+        kicker: 'ÖRNEK ÇALIŞMA · MOBİL UYGULAMA',
+        name: 'VetPati',
+        subtitle: 'Veteriner kliniği için randevu, aşı hatırlatma ve ödeme uygulaması',
+        sector: 'Sağlık & Hizmet',
+        platform: 'iOS + Android (tek kod tabanı)',
+        duration: '6–8 hafta',
+        oneLiner: 'Pet sahibi randevusunu seçiyor, aşı hatırlatması telefona düşüyor, ödeme uygulamada alınıyor.',
+        demo: 'phone',
+        problem: 'Randevu talepleri telefon ve WhatsApp üzerinden yürüyor. Aşı ve kontrol takvimi kağıt defterde tutulduğu için hatırlatmalar unutuluyor, boş saatler boşa gidiyor.',
+        solution: 'Pet sahibinin boş saatlerden kendi randevusunu seçtiği, aşı ve kontrol tarihini push bildirimle hatırlatan, ödemeyi uygulama içinden alan mobil uygulama. Klinik aynı takvimi kendi ekranından görüyor.',
+        features: ['Randevu takvimi ve boş saat seçimi', 'Aşı & kontrol hatırlatma bildirimi', 'Pet profili, aşı karnesi ve geçmiş', 'Uygulama içi kart ödemesi', 'Kliniğe anlık randevu bildirimi', 'Google Play & App Store yayını'],
+        outcomes: [
+          { value: '%58', label: 'Telefon trafiğinde azalma hedefi' },
+          { value: '8 hafta', label: 'Fikirden mağaza yayınına' },
+          { value: '2 platform', label: 'Tek kod tabanı' }
+        ],
+        stack: ['React Native / Expo', 'Expo Push', 'iyzico', 'Node.js API']
+      },
+      {
+        id: 'web',
+        kicker: 'ÖRNEK ÇALIŞMA · WEB & YÖNETİM PANELİ',
+        name: 'Sipariş & Saha Paneli',
+        subtitle: 'Toptan satış firması için sipariş, stok ve sevkiyat yönetimi',
+        sector: 'Toptan Ticaret',
+        platform: 'Web panel (masaüstü + tablet)',
+        duration: '10–14 gün (MVP)',
+        oneLiner: 'Sipariş, stok ve sevkiyat tek ekranda; sahada tabletle sipariş, depoda sevk listesi.',
+        demo: 'dashboard',
+        problem: 'Siparişler Excel ve telefonla toplanıyor. Hangi siparişin hazırlandığı, hangisinin yolda olduğu tek yerden görülemediği için gün sonunda mükerrer kayıt ve gecikme oluyor.',
+        solution: 'Sipariş, stok, cari hesap ve sevkiyatın tek panelden yürüdüğü kurumsal panel. Sahadaki ekip tabletle sipariş giriyor, depoya otomatik sevk listesi düşüyor; yetkiler role göre ayrılıyor.',
+        features: ['Sipariş oluşturma ve durum takibi', 'Stok ve fiyat listesi yönetimi', 'Cari hesap ve tahsilat kaydı', 'Rol bazlı yetki (depo, satış, yönetici)', 'Excel / CSV içe ve dışa aktarım', 'Sevk fişi ve kargo etiketi'],
+        outcomes: [
+          { value: '%70', label: 'Excel’e elle girişte azalma hedefi' },
+          { value: '14 gün', label: 'Çalışan panelin MVP süresi' },
+          { value: '3 rol', label: 'Yetkilendirilmiş ekip' }
+        ],
+        stack: ['Next.js', 'PostgreSQL', 'REST API', 'Excel entegrasyonu']
+      },
+      {
+        id: 'ai',
+        kicker: 'ÖRNEK ÇALIŞMA · YAPAY ZEKA & OTOMASYON',
+        name: 'FişMatik AI',
+        subtitle: 'Fiş ve fatura okuma, KDV ayrıştırma ve muhasebeye aktarım',
+        sector: 'Muhasebe & Finans',
+        platform: 'Web + mobil kamera',
+        duration: '4–6 hafta',
+        oneLiner: 'Fişin fotoğrafı çekiliyor; tutar, KDV ve gider kalemi otomatik ayrışıp muhasebe dosyasına aktarılıyor.',
+        demo: 'ai',
+        problem: 'Fiş ve faturalar elle kasaya giriliyor. KDV oranı ve gider kalemi ayrı ayrı yazıldığı için ay sonu kapanışı uzuyor, kayıtlar tutarsız kalıyor.',
+        solution: 'Fişin fotoğrafını veya PDF’ini okuyup tarih, tutar, KDV oranı ve gider kalemini otomatik çıkaran otomasyon. Belirsiz alanlar onaya düşüyor, onaylanan kayıt tek tıkla muhasebe dosyasına aktarılıyor.',
+        features: ['Kamera ve PDF ile fiş okuma (OCR)', 'Tutar, tarih, KDV ve gider kalemi çıkarımı', 'Belirsiz alanlarda insan onayı', 'Aylık gider ve KDV raporu', 'Muhasebeye Excel / CSV aktarımı', 'Kullanıcı bazlı yetki ve kayıt geçmişi'],
+        outcomes: [
+          { value: '%80', label: 'Elle girişte azalma hedefi' },
+          { value: '~4 sn', label: 'Fiş başına okuma süresi' },
+          { value: '1 tık', label: 'Muhasebe dosyasına aktarım' },
+        ],
+        stack: ['OCR / Vision API', 'Python servis', 'React Native kamera', 'CSV muhasebe çıktısı']
+      }
+    ];
+
+    function examplePreview(type) {
+      if (type === 'phone') {
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-2.5">
+            <div class="flex items-center justify-between text-[9.5px] font-mono text-slate-500">
+              <span>VetPati</span>
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>CANLI</span>
+            </div>
+            <div class="mt-2 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 rounded-lg bg-slate-900 border border-slate-800 px-2.5 py-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-semibold text-white truncate">Kontrol Randevusu</div>
+                  <div class="text-[9px] text-slate-500 truncate">Bugün · 14:30 · Dr. Elif</div>
+                </div>
+                <span class="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">Onaylı</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-lg bg-slate-900 border border-slate-800 px-2.5 py-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-semibold text-white truncate">Kuduz Aşısı</div>
+                  <div class="text-[9px] text-slate-500 truncate">2 gün kaldı · Bildirim açık</div>
+                </div>
+                <span class="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">Hatırlatma</span>
+              </div>
+              <div class="flex items-center justify-between rounded-lg bg-emerald-500 px-2.5 py-1.5 text-[9.5px] font-bold text-slate-950">
+                <span>Randevuya ödeme yap</span><span>₺450</span>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (type === 'dashboard') {
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
+            <div class="flex items-center gap-1.5 border-b border-slate-800 bg-slate-900/70 px-2.5 py-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500/80"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-1 text-[9px] font-mono text-slate-500 truncate">panel.ornekfirma.com/siparisler</span>
+            </div>
+            <div class="p-2.5 space-y-1.5">
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5">
+                  <div class="text-[8.5px] text-slate-500">Bugünkü Sipariş</div>
+                  <div class="text-xs font-bold text-white">42</div>
+                </div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 px-2 py-1.5">
+                  <div class="text-[8.5px] text-slate-500">Bekleyen Sevk</div>
+                  <div class="text-xs font-bold text-amber-300">7</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-1.5 rounded-lg bg-slate-900/60 px-2 py-1.5 text-[9.5px]">
+                <span class="font-mono text-slate-500">#1042</span>
+                <span class="text-slate-300 truncate">Aydın Gıda</span>
+                <span class="font-semibold text-white">8.400 ₺</span>
+                <span class="shrink-0 rounded bg-blue-500/15 px-1.5 py-0.5 text-[8.5px] font-bold text-blue-300">Sevk</span>
+              </div>
+              <div class="flex items-center justify-between gap-1.5 rounded-lg bg-slate-900/60 px-2 py-1.5 text-[9.5px]">
+                <span class="font-mono text-slate-500">#1041</span>
+                <span class="text-slate-300 truncate">Ege Market</span>
+                <span class="font-semibold text-white">3.120 ₺</span>
+                <span class="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[8.5px] font-bold text-emerald-300">Teslim</span>
+              </div>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="rounded-xl border border-slate-800 bg-slate-950 p-2.5 space-y-2">
+          <div class="flex items-center justify-between text-[9.5px] font-mono text-slate-500">
+            <span class="truncate">fis-2026-118.jpg</span>
+            <span class="shrink-0 text-emerald-400">OCR</span>
+          </div>
+          <div class="h-1 rounded-full bg-slate-800 overflow-hidden"><div class="h-full w-[86%] rounded-full bg-emerald-500"></div></div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <div class="rounded-md bg-slate-900 border border-slate-800 px-1.5 py-1">
+              <div class="text-[8px] text-slate-500">Tarih</div>
+              <div class="text-[9.5px] font-semibold text-white">24.11</div>
+            </div>
+            <div class="rounded-md bg-slate-900 border border-slate-800 px-1.5 py-1">
+              <div class="text-[8px] text-slate-500">Toplam</div>
+              <div class="text-[9.5px] font-semibold text-white">1.240 ₺</div>
+            </div>
+            <div class="rounded-md bg-slate-900 border border-slate-800 px-1.5 py-1">
+              <div class="text-[8px] text-slate-500">KDV</div>
+              <div class="text-[9.5px] font-semibold text-emerald-300">%20</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-2 py-1.5 text-[9px]">
+            <span class="text-emerald-300 font-semibold truncate">Gider: Ofis</span>
+            <span class="text-slate-400 shrink-0">Onayla ✓</span>
+          </div>
+        </div>`;
+    }
+
+    function openExampleModal(id) {
+      const ex = SERVICE_EXAMPLES.find(e => e.id === id);
+      if (!ex) return;
+      document.getElementById('exKicker').textContent = ex.kicker;
+      document.getElementById('exTitle').textContent = ex.name;
+      document.getElementById('exSubtitle').textContent = `${ex.subtitle} · ${ex.sector} · ${ex.platform} · ${ex.duration}`;
+      document.getElementById('exBody').innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-rose-500/5 border border-rose-500/20 p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-rose-300 mb-1.5">Sorun</div>
+            <p class="text-[12.5px] text-slate-300 leading-relaxed">${esc(ex.problem)}</p>
+          </div>
+          <div class="rounded-xl bg-emerald-500/5 border border-emerald-500/20 p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">Geliştirdiğimiz çözüm</div>
+            <p class="text-[12.5px] text-slate-300 leading-relaxed">${esc(ex.solution)}</p>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5 items-start">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Ekranlar & Özellikler</div>
+            <ul class="space-y-2">
+              ${ex.features.map(f => `
+                <li class="flex items-start gap-2 text-[12px] text-slate-300">
+                  <svg class="w-3.5 h-3.5 mt-0.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>${esc(f)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Arayüz önizlemesi</div>
+            ${examplePreview(ex.demo)}
+            <div class="mt-3 text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Teknolojiler</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${ex.stack.map(t => `<span class="px-2 py-1 rounded-md bg-slate-900 border border-slate-800 text-[10px] text-slate-300">${esc(t)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Örnek senaryodaki hedef kazanımlar</div>
+          <div class="grid grid-cols-3 gap-2.5">
+            ${ex.outcomes.map(o => `
+              <div class="rounded-xl bg-slate-900 border border-slate-800 p-3 text-center">
+                <div class="text-sm sm:text-base font-extrabold text-emerald-400 leading-tight">${esc(o.value)}</div>
+                <div class="text-[10px] text-slate-400 mt-1 leading-snug">${esc(o.label)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+      document.getElementById('exCta').href = waLink(`Merhaba, "${ex.name}" benzeri bir proje için örnek çalışmayı ve teklifi konuşmak istiyorum.`);
+      document.getElementById('exampleModal').classList.remove('hidden');
+    }
+
+    function closeExampleModal() {
+      document.getElementById('exampleModal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeExampleModal();
+    });
+
+    function saveState() {
+      localStorage.setItem('as_yazilim_cms_v2', JSON.stringify(state));
+      renderShell();
+      renderPage();
+    }
+
+    function renderShell() {
+      document.getElementById('brandLogoContainer').innerHTML = AS_CUSTOM_SVG;
+      document.getElementById('footerLogo').innerHTML = AS_CUSTOM_SVG;
+      document.getElementById('headerBrandName').textContent = state.brandName;
+      document.getElementById('headerFounderName').textContent = state.founderName;
+      document.getElementById('footerBrand').textContent = `${state.brandName} — ${state.founderName}`;
+      document.getElementById('footerBrandBottom').textContent = state.brandName;
+      document.getElementById('footerDomain').textContent = state.domain;
+      document.getElementById('footerEmail').textContent = state.email;
+      document.getElementById('footerMail').href = 'mailto:' + state.email;
+      document.getElementById('footerWa').href = waLink();
+      document.getElementById('waFloat').href = waLink();
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      const visibleMenus = state.menus.filter(m => m.visible);
+      const desktopNav = document.getElementById('desktopNav');
+      const mobileNav = document.getElementById('mobileNav');
+
+      desktopNav.innerHTML = visibleMenus.map(m => `
+        <button onclick="navigate('${m.id}')" class="whitespace-nowrap transition-colors ${currentPage === m.id ? 'text-emerald-400 font-bold' : 'text-slate-300 hover:text-white'}">
+          ${esc(m.label)}
+        </button>
+      `).join('');
+
+      mobileNav.innerHTML = visibleMenus.map(m => `
+        <button onclick="navigate('${m.id}'); toggleMobileNav()" class="block w-full text-left py-2 text-sm ${currentPage === m.id ? 'text-emerald-400 font-bold' : 'text-slate-300'}">
+          ${esc(m.label)}
+        </button>
+      `).join('') + `
+        <button onclick="toggleMobileNav(); scrollToId('teklif')" class="block w-full mt-2 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Ücretsiz Ön Görüşme</button>
+      `;
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    }
+
+    function navigate(pageId) {
+      currentPage = pageId;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      renderShell();
+      renderPage();
+    }
+
+    function scrollToId(id) {
+      if (currentPage !== 'home') {
+        navigate('home');
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+        return;
+      }
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function sectionHead(kicker, title, sub) {
+      return `
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <span class="inline-block text-[11px] font-bold tracking-[0.18em] text-emerald-400 uppercase">${kicker}</span>
+          <h2 class="mt-3 text-2xl sm:text-[34px] font-extrabold tracking-tight text-white leading-tight">${title}</h2>
+          ${sub ? `<p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">${sub}</p>` : ''}
+        </div>`;
+    }
+
+    /* ---------- 1. HERO ---------- */
+    function homeHero() {
+      return `
+      <section class="relative overflow-hidden border-b border-slate-800/60">
+        <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+        <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-16 sm:pb-24 grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-start sm:items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-[11px] sm:text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mt-1 sm:mt-0 shrink-0"></span>
+              <span>${esc(state.heroBadge)}</span>
+            </div>
+            <h1 class="mt-6 text-[30px] leading-[1.15] sm:text-[46px] sm:leading-[1.1] font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-slate-400">
+              ${esc(state.heroTitle)}
+            </h1>
+            <p class="mt-6 text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+              ${esc(state.heroSubtitle)}
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+              <button onclick="scrollToId('teklif')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-xl shadow-emerald-500/20">
+                Ücretsiz Ön Görüşme Planla
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+              </button>
+              <a href="${waLink()}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm transition-all">
+                <svg class="w-4 h-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.8 9.8 0 0 0 4.69 1.2c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm5.43 12.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.46s1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.07 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.71 2-1.4.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+                WhatsApp'tan Hızlı Yaz
+              </a>
+            </div>
+            <div class="mt-9 grid grid-cols-3 gap-3 sm:gap-5 max-w-lg border-t border-slate-800/80 pt-6">
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white leading-tight">Sabit Fiyat Teklifi</div>
+                <div class="text-[11px] text-slate-500 mt-1">Sürpriz maliyet yok</div>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white leading-tight">Haftalık Önizleme</div>
+                <div class="text-[11px] text-slate-500 mt-1">Canlı test bağlantısı</div>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-white leading-tight">Hesap Sahipliği</div>
+                <div class="text-[11px] text-slate-500 mt-1">%100 sizin adınıza</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative">
+              <div class="absolute -inset-6 bg-emerald-500/10 blur-3xl rounded-full pointer-events-none"></div>
+              <div class="relative rounded-2xl bg-[#0b1120]/90 border border-slate-800 p-5 shadow-2xl">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                  </div>
+                  <span class="text-[11px] font-mono text-slate-500">asyazilim.xyz/proje-panosu</span>
+                </div>
+
+                <div class="mt-4 p-4 rounded-xl bg-slate-950/80 border border-slate-800">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold tracking-wider text-emerald-400 uppercase">Aktif Proje</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">CANLI</span>
+                  </div>
+                  <div class="text-sm font-bold text-white mt-1.5">Kurumsal Sipariş Yönetimi</div>
+                  <div class="mt-4 space-y-3">
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-400">Mobil Uygulama</span><span class="text-emerald-400 font-semibold">%100</span></div>
+                      <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-emerald-500" style="width:100%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-400">Yönetim Paneli</span><span class="text-blue-400 font-semibold">%90</span></div>
+                      <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-blue-500" style="width:90%"></div></div>
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-400">AI Belge Okuma</span><span class="text-amber-400 font-semibold">%75</span></div>
+                      <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full bg-amber-500" style="width:75%"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-3 grid grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <div class="text-[11px] font-semibold text-white">React Native / Expo</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">iOS & Android</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <div class="text-[11px] font-semibold text-white">Next.js & API</div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">Panel & veritabanı</div>
+                  </div>
+                </div>
+
+                <div class="mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs shrink-0">✓</span>
+                  <div class="text-[10.5px] leading-snug">
+                    <div class="font-semibold text-white">Mağaza yayını tamamlandı</div>
+                    <div class="text-slate-400">Play Console & App Store Connect hesabı müşteri adına</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    /* ---------- 2. ÜRÜNLER / VİTRİN ---------- */
+    function homeProducts() {
+      const apps = state.apps || [];
+      if (apps.length === 0) return '';
+      const featured = apps[0];
+      const rest = apps.slice(1);
+      const featuredTag = [featured.category, featured.platform].filter(Boolean).join(' • ');
+      const storeHref = featured.storeUrl && featured.storeUrl !== '#' ? featured.storeUrl : '#teklif';
+
+      return `
+      <section id="urunler" class="relative border-b border-slate-800/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+          ${sectionHead('VİTRİN', 'Geliştirdiğimiz ve Yayına Aldığımız Ürünler', 'Kendi mağaza hesaplarımızda yayınladığımız ürünler. Paneldeki “Uygulamalar” listesine eklenen her yeni ürün burada otomatik olarak görünür.')}
+
+          <article class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-[#0b1120] via-[#080e1a] to-[#05080f] p-6 sm:p-9">
+            <div class="absolute -right-24 -top-28 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+            <div class="relative grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div class="lg:col-span-7">
+                <div class="flex flex-wrap gap-2 mb-5">
+                  <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">Öne Çıkan Ürün</span>
+                  <span class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-300 text-[11px] font-semibold">${esc(featuredTag)}</span>
+                  <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-500 text-[11px] font-mono">${esc(featured.version)}</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${esc(featured.name)}</h3>
+                <p class="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl">${esc(featured.desc)}</p>
+                <div class="mt-6 flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300">
+                  <span class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800">OCR ile fiş okuma</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800">KDV ayrıştırma</span>
+                  <span class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800">Gider raporu</span>
+                </div>
+                <div class="mt-7 flex flex-wrap gap-3">
+                  <a href="${esc(storeHref)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors">
+                    Google Play'de İncele
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H9m8 0v8"/></svg>
+                  </a>
+                  <button onclick="navigate('legal')" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition-colors">Gizlilik Politikası</button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5">
+                <div class="mx-auto max-w-[300px] rounded-[2rem] border border-slate-700 bg-[#05080f] p-3 shadow-2xl">
+                  <div class="rounded-[1.6rem] bg-[#0b1120] border border-slate-800 p-4">
+                    <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                      <span>FişMatik-AI</span>
+                      <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>AI</span>
+                    </div>
+                    <div class="mt-3 rounded-xl bg-slate-950 border border-slate-800 p-3 text-[10px] space-y-1.5">
+                      <div class="flex justify-between text-slate-400"><span>Fiş No</span><span class="text-slate-200 font-mono">#A-2841</span></div>
+                      <div class="flex justify-between text-slate-400"><span>Tarih</span><span class="text-slate-200 font-mono">24.11.2026</span></div>
+                      <div class="h-px bg-slate-800 my-1"></div>
+                      <div class="flex justify-between text-slate-400"><span>Toplam</span><span class="text-slate-200 font-mono">1.240,00 ₺</span></div>
+                      <div class="flex justify-between text-emerald-400"><span>KDV (%20)</span><span class="font-mono">206,67 ₺</span></div>
+                      <div class="flex justify-between text-slate-400"><span>Gider Kalemi</span><span class="text-slate-200">Ofis</span></div>
+                    </div>
+                    <div class="mt-3 p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center gap-2 text-[10px]">
+                      <span class="w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">✓</span>
+                      <span class="text-slate-300">Yapay zeka ile ayrıştırıldı</span>
+                    </div>
+                    <div class="mt-3 h-9 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-bold flex items-center justify-center">Rapora Ekle</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          ${rest.length ? `
+          <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${rest.map(app => `
+              <article class="lift rounded-2xl bg-[#0b1120] border border-slate-800 p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center font-extrabold text-sm shrink-0">
+                      ${esc(String(app.name || 'AS').split(/[\s-]/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}
+                    </div>
+                    <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-400 text-[10.5px] font-semibold text-right">${esc([app.category, app.platform].filter(Boolean).join(' • '))}</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-white">${esc(app.name)}</h3>
+                  <p class="mt-2 text-sm text-slate-400 leading-relaxed">${esc(app.desc)}</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                  <a href="${esc(app.storeUrl && app.storeUrl !== '#' ? app.storeUrl : '#teklif')}" target="_blank" rel="noopener" class="font-semibold text-emerald-400 hover:underline">Mağaza / İncele ↗</a>
+                  <button onclick="navigate('legal')" class="text-slate-500 hover:text-slate-300">Gizlilik</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>` : ''}
+        </div>
+      </section>`;
+    }
+
+    /* ---------- 3. HİZMETLER ---------- */
+    function homeServices() {
+      const services = SERVICE_AREAS;
+      return `
+      <section id="hizmetler" class="relative border-b border-slate-800/60 bg-[#070b14]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+          ${sectionHead('HİZMETLERİMİZ', 'Üç Ana Uzmanlık Alanı', 'Fikirden yayına kadar tek ekipten, tek muhataptan yürüyen uçtan uca üretim modeli. Her alandan bir örnek çalışma ve arayüz önizlemesi aşağıda.')}
+          <div class="grid md:grid-cols-3 gap-5">
+            ${services.map(s => {
+              const ex = SERVICE_EXAMPLES.find(e => e.id === s.exampleId);
+              return `
+              <article class="lift rounded-2xl bg-[#0b1120] border border-slate-800 p-6 sm:p-7 flex flex-col">
+                <div class="flex items-start justify-between gap-3 mb-5">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${s.icon}</svg>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-[9px] font-bold tracking-[0.12em] text-slate-400 whitespace-nowrap">ÖRNEK ÇALIŞMA</span>
+                </div>
+                <h3 class="text-lg font-bold text-white leading-snug">${s.title}</h3>
+                <p class="mt-3 text-sm text-slate-400 leading-relaxed">${s.desc}</p>
+                <ul class="mt-4 space-y-2">
+                  ${s.tags.map(t => `
+                    <li class="flex items-start gap-2 text-[12px] text-slate-300">
+                      <svg class="w-3.5 h-3.5 mt-0.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                      <span>${t}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+                <div class="mt-5 pt-5 border-t border-slate-800/80 flex-1 flex flex-col">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] font-bold tracking-[0.12em] uppercase text-emerald-400 truncate">${esc(ex.name)}</span>
+                    <span class="text-[10px] text-slate-500 shrink-0">${esc(ex.duration)}</span>
+                  </div>
+                  ${examplePreview(ex.demo)}
+                  <p class="mt-2.5 text-[11px] text-slate-500 leading-snug flex-1">${esc(ex.oneLiner)}</p>
+                  <button onclick="openExampleModal('${ex.id}')" class="mt-3 w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[12px] font-semibold text-white transition-colors">
+                    Örnek çalışmayı incele
+                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </article>`;
+            }).join('')}
+          </div>
+        </div>
+      </section>`;
+    }
+
+    /* ---------- 4. NEDEN AS YAZILIM ---------- */
+    function homeWhy() {
+      const items = [
+        {
+          title: 'Kod ve Hesap Sahipliği',
+          desc: 'GitHub deposu, sunucu ve Google Play / App Store hesapları ilk günden sizin adınıza açılır; projede asla bağımlı veya rehin kalmazsınız.'
+        },
+        {
+          title: 'İlk Görüşmede Satış Yok',
+          desc: 'Projenizi dinliyor, kapsamı ve tahmini takvimi birlikte çıkarıyoruz. Baskı olmadan net bir yol haritası sunuyoruz.'
+        },
+        {
+          title: 'Tek Muhatap, Hızlı İletişim',
+          desc: 'Aracılarla değil, doğrudan yazılımı geliştiren mühendisle iletişim kurar, haftalık canlı önizlemelerle ilerlemeyi takip edersiniz.'
+        }
+      ];
+      return `
+      <section id="neden-biz" class="relative border-b border-slate-800/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+          <div class="grid lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-5">
+              <span class="inline-block text-[11px] font-bold tracking-[0.18em] text-emerald-400 uppercase">NEDEN AS YAZILIM?</span>
+              <h2 class="mt-3 text-2xl sm:text-[34px] font-extrabold tracking-tight text-white leading-tight">
+                Ürün Sizin.<br class="hidden sm:block">
+                <span class="text-slate-400">Biz Geliştiriyor ve Yayına Alıyoruz.</span>
+              </h2>
+              <p class="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
+                Güven ve şeffaflık, yazılım sözleşmesinin ilk maddesi. Ne teslim edileceğini, ne zaman teslim edileceğini ve hesapların kimin adına olacağını baştan yazılı olarak bilirsiniz.
+              </p>
+              <div class="mt-6 inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm shrink-0">✓</span>
+                <span class="text-xs text-slate-300 leading-snug">Proje tesliminde tüm kaynak kod ve erişimler tarafınıza devredilir.</span>
+              </div>
+            </div>
+            <div class="lg:col-span-7 grid sm:grid-cols-1 gap-4">
+              ${items.map((it, i) => `
+                <div class="lift rounded-2xl bg-[#0b1120] border border-slate-800 p-5 sm:p-6 flex gap-4">
+                  <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0">0${i + 1}</div>
+                  <div>
+                    <h3 class="text-base font-bold text-white">${it.title}</h3>
+                    <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">${it.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    /* ---------- 5. SÜREÇ ---------- */
+    function homeProcess() {
+      const steps = [
+        { no: '01', title: 'Tanışma & Kapsam Analizi', desc: 'İhtiyacınızı dinliyor, gerekli ekranları ve özellikleri netleştiriyoruz.' },
+        { no: '02', title: 'Net Teklif & Takvim', desc: 'Dahil olan tüm modülleri, teslim tarihini ve sabit maliyeti yazılı sunuyoruz.' },
+        { no: '03', title: 'Geliştirme & Canlı Takip', desc: 'Süreç boyunca düzenli test bağlantıları paylaşarak geri bildirimlerinizi anında uyguluyoruz.' },
+        { no: '04', title: 'Mağaza Yayını & Destek', desc: 'Uygulamanızı sunucuya veya Google Play / App Store\u2019a sorunsuz yayınlayıp teknik destek sağlıyoruz.' }
+      ];
+      return `
+      <section id="surec" class="relative border-b border-slate-800/60 bg-[#070b14]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+          ${sectionHead('NASIL ÇALIŞIYORUZ?', 'Dört Adımda Şeffaf Süreç', 'Her adımda ne olacağını önceden bilirsiniz. Sürpriz yok, belirsiz takvim yok.')}
+          <div class="relative">
+            <div class="hidden lg:block absolute top-[38px] left-[8%] right-[8%] h-px bg-gradient-to-r from-emerald-500/10 via-emerald-500/40 to-emerald-500/10"></div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${steps.map(s => `
+                <div class="relative rounded-2xl bg-[#0b1120] border border-slate-800 p-6 lift">
+                  <div class="relative w-12 h-12 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-extrabold text-sm mb-5">${s.no}</div>
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${s.title}</h3>
+                  <p class="mt-2.5 text-[13px] text-slate-400 leading-relaxed">${s.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    /* ---------- 6. TEKLİF FORMU ---------- */
+    function homeQuote() {
+      return `
+      <section class="relative overflow-hidden border-b border-slate-800/60">
+        <div class="absolute inset-0 hero-glow opacity-60 pointer-events-none"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24" id="teklif">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-5">
+              <span class="inline-block text-[11px] font-bold tracking-[0.18em] text-emerald-400 uppercase">HIZLI TEKLİF</span>
+              <h2 class="mt-3 text-3xl sm:text-[38px] font-extrabold tracking-tight text-white leading-tight">Projenizi Konuşalım</h2>
+              <p class="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed">
+                Kısa formu doldurun veya WhatsApp'tan yazın; aynı gün içinde kapsam ve yol haritası için dönüş yapalım.
+              </p>
+
+              <div class="mt-8 space-y-3">
+                <a href="${waLink()}" target="_blank" rel="noopener" class="flex items-center gap-3 p-4 rounded-xl bg-[#0b1120] border border-slate-800 hover:border-emerald-500/50 transition-colors group">
+                  <span class="w-10 h-10 rounded-lg bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.35-1.4a9.8 9.8 0 0 0 4.69 1.2c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm5.43 12.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.46s1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.07 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.71 2-1.4.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+                  </span>
+                  <span class="flex-1">
+                    <span class="block text-sm font-semibold text-white">WhatsApp'tan yaz</span>
+                    <span class="block text-[11px] text-slate-500">Aynı gün dönüş, doğrudan mühendise</span>
+                  </span>
+                  <span class="text-slate-500 group-hover:text-emerald-400">→</span>
+                </a>
+                <a href="mailto:${esc(state.email)}" class="flex items-center gap-3 p-4 rounded-xl bg-[#0b1120] border border-slate-800 hover:border-emerald-500/50 transition-colors group">
+                  <span class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 flex items-center justify-center shrink-0 font-bold">@</span>
+                  <span class="flex-1">
+                    <span class="block text-sm font-semibold text-white">${esc(state.email)}</span>
+                    <span class="block text-[11px] text-slate-500">E-posta ile detaylı brief gönderin</span>
+                  </span>
+                  <span class="text-slate-500 group-hover:text-emerald-400">→</span>
+                </a>
+              </div>
+
+              <ul class="mt-7 space-y-2.5 text-[12px] text-slate-400">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Ücretsiz ön görüşme ve kapsam analizi</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Sabit maliyetli, yazılı teklif</li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Kod ve hesaplar sizin adınıza</li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form onsubmit="submitQuote(event)" class="rounded-3xl bg-[#0b1120] border border-slate-800 p-6 sm:p-8 space-y-4 shadow-2xl">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="qName" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Adınız Soyadınız</label>
+                    <input id="qName" required placeholder="Örn: Ahmet Yılmaz" class="field" />
+                  </div>
+                  <div>
+                    <label for="qPhone" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Telefon / WhatsApp</label>
+                    <input id="qPhone" type="tel" required placeholder="05xx xxx xx xx" class="field" />
+                  </div>
+                </div>
+                <div>
+                  <label for="qType" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Proje Türü</label>
+                  <select id="qType" class="field">
+                    <option>Mobil Uygulama</option>
+                    <option>Özel Web Yazılım</option>
+                    <option>Yapay Zeka Çözümü</option>
+                    <option>Kurumsal Web Sitesi</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="qDesc" class="block text-[11px] font-semibold text-slate-300 mb-1.5">Projenizden Kısaca Bahsedin</label>
+                  <textarea id="qDesc" rows="4" required placeholder="Hedefiniz, mevcut durumunuz ve varsa takviminiz..." class="field resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-emerald-500/20">
+                  Ücretsiz Ön Görüşme Talep Et
+                </button>
+                <p class="text-[11px] text-slate-500 leading-relaxed text-center">
+                  Form bilgileri yalnızca teklif görüşmesi için yönetim panelindeki “Gelen Mesajlar” modülünde saklanır.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    /* ---------- SAYFA RENDER ---------- */
+    function renderPage() {
+      const container = document.getElementById('pageContainer');
+
+      if (currentPage === 'home') {
+        container.innerHTML = homeHero() + homeProducts() + homeServices() + homeWhy() + homeProcess() + homeQuote();
+        return;
+      }
+
+      if (currentPage === 'apps') {
+        container.innerHTML = `
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+            <div class="mb-8">
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">YAZILIM PORTFÖYÜ</span>
+              <h1 class="text-3xl font-extrabold text-white mt-1">Tüm Mobil ve Masaüstü Uygulamalarımız</h1>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${state.apps.map(app => `
+                <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 text-xs font-semibold">${esc(app.category)}</span>
+                      <span class="text-xs font-mono text-slate-400">${esc(app.version)}</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">${esc(app.name)}</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">${esc(app.desc)}</p>
+                  </div>
+                  <div class="pt-4 border-t border-slate-800 space-y-2.5">
+                    <a href="${esc(app.storeUrl)}" target="_blank" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Uygulamaya Git</a>
+                    <button onclick="navigate('legal')" class="block w-full text-center text-xs text-slate-400 hover:text-emerald-400">Gizlilik Politikası</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (currentPage === 'about') {
+        container.innerHTML = `
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+            <div class="max-w-3xl space-y-6">
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">KURUMSAL</span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-white">${esc(state.aboutTitle)}</h1>
+              <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-8 space-y-4 text-slate-300 leading-relaxed">
+                <p>${esc(state.aboutText)}</p>
+                <div class="pt-4 border-t border-slate-800 grid sm:grid-cols-2 gap-4 text-xs">
+                  <div><span class="text-slate-500 block">Kurucu & Baş Geliştirici</span><strong class="text-white text-sm">${esc(state.founderName)}</strong></div>
+                  <div><span class="text-slate-500 block">Resmi Alan Adı</span><strong class="text-emerald-400 text-sm">${esc(state.domain)}</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentPage === 'legal') {
+        container.innerHTML = `
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+            <div class="max-w-4xl space-y-8">
+              <div>
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">MAĞAZA UYUMLULUĞU</span>
+                <h1 class="text-3xl font-extrabold text-white mt-1">Gizlilik Politikaları ve Kullanım Koşulları</h1>
+              </div>
+              <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-6 sm:p-8 space-y-4">
+                <h2 class="text-xl font-bold text-white">Genel Gizlilik Politikası</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">${esc(state.generalPrivacy)}</p>
+              </div>
+              <div class="space-y-4">
+                <h2 class="text-xl font-bold text-white">Uygulama Bazlı Gizlilik Beyanları</h2>
+                ${state.apps.map(app => `
+                  <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-6">
+                    <h3 class="font-bold text-emerald-400 mb-2">${esc(app.name)} (${esc(app.category)})</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">${esc(app.privacy)}</p>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-6 sm:p-8 space-y-3">
+                <h2 class="text-xl font-bold text-white">Kullanım Koşulları</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">${esc(state.termsText)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (currentPage === 'contact') {
+        container.innerHTML = `
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+            <div class="max-w-2xl mx-auto space-y-6">
+              <div>
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">DESTEK</span>
+                <h1 class="text-3xl font-extrabold text-white mt-1">Bize Ulaşın</h1>
+                <p class="text-sm text-slate-400 mt-1">Doğrudan e-posta: <strong class="text-white">${esc(state.email)}</strong></p>
+              </div>
+              <form onsubmit="submitUserMessage(event)" class="rounded-2xl bg-[#0b1120] border border-slate-800 p-6 space-y-4">
+                <input id="msgName" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+                <input id="msgEmail" type="email" required placeholder="E-Posta Adresiniz" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white" />
+                <textarea id="msgBody" rows="4" required placeholder="Mesajınız..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm">Gönder</button>
+                <div id="msgSentAlert" class="hidden p-3 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs">Mesajınız yönetim paneline iletildi!</div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* ---------- FORM GÖNDERİMLERİ ---------- */
+    function submitQuote(e) {
+      e.preventDefault();
+      state.messages.unshift({
+        id: Date.now(),
+        name: document.getElementById('qName').value.trim(),
+        phone: document.getElementById('qPhone').value.trim(),
+        projectType: document.getElementById('qType').value,
+        body: document.getElementById('qDesc').value.trim(),
+        date: new Date().toLocaleString('tr-TR'),
+        source: 'Teklif Formu'
+      });
+      saveState();
+      showToast('Talebiniz alındı! Aynı gün içinde dönüş yapacağız.');
+    }
+
+    function submitUserMessage(e) {
+      e.preventDefault();
+      state.messages.unshift({
+        id: Date.now(),
+        name: document.getElementById('msgName').value,
+        email: document.getElementById('msgEmail').value,
+        body: document.getElementById('msgBody').value,
+        date: new Date().toLocaleString('tr-TR'),
+        source: 'İletişim Sayfası'
+      });
+      saveState();
+      showToast('Mesajınız yönetim paneline iletildi!');
+    }
+
+    // Admin İşlemleri
+    // Panel sitede görünmez; yalnızca adres çubuğundan #admin / #yonetim / ?admin ile açılır.
+    function adminRouteRequested() {
+      const hash = String(location.hash || '').toLowerCase();
+      const search = String(location.search || '').toLowerCase();
+      if (['#admin', '#yonetim', '#panel'].indexOf(hash) !== -1) return true;
+      return /[?&](admin|yonetim|panel)(=|&|$)/.test(search);
+    }
+    function stripAdminRoute() {
+      const search = location.search.replace(/([?&])(admin|yonetim|panel)(=[^&]*)?/gi, '$1').replace(/[?&]$/, '');
+      const hash = /^#(admin|yonetim|panel)$/i.test(location.hash) ? '' : location.hash;
+      if (search !== location.search || hash !== location.hash) {
+        history.replaceState(null, '', location.pathname + search + hash);
+      }
+    }
+    function openAdminFromUrl() {
+      if (!adminRouteRequested()) return;
+      stripAdminRoute();
+      openAdminAuth();
+    }
+    function openAdminAuth() {
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+    }
+    function closeAdminAuth() {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+      document.getElementById('adminAuthErr').classList.add('hidden');
+      stripAdminRoute();
+    }
+    function loginAdmin() {
+      const val = document.getElementById('adminPassInput').value;
+      if (val === state.password) {
+        closeAdminAuth();
+        document.getElementById('adminPassInput').value = '';
+        document.getElementById('adminPanelModal').classList.remove('hidden');
+        switchAdminTab('general');
+      } else {
+        document.getElementById('adminAuthErr').classList.remove('hidden');
+      }
+    }
+    function closeAdminPanel() {
+      document.getElementById('adminPanelModal').classList.add('hidden');
+      stripAdminRoute();
+    }
+
+    window.addEventListener('hashchange', openAdminFromUrl);
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('border-emerald-500', 'text-emerald-400');
+          btn.classList.remove('border-transparent', 'text-slate-400');
+        } else {
+          btn.classList.remove('border-emerald-500', 'text-emerald-400');
+          btn.classList.add('border-transparent', 'text-slate-400');
+        }
+      });
+
+      const box = document.getElementById('adminTabContent');
+      if (tab === 'general') {
+        box.innerHTML = `
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="text-xs text-slate-400">Marka Adı</label><input id="admBrand" value="${esc(state.brandName)}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Kurucu Adı</label><input id="admFounder" value="${esc(state.founderName)}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Alan Adı</label><input id="admDomain" value="${esc(state.domain)}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Destek E-Posta</label><input id="admEmail" value="${esc(state.email)}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div>
+              <label class="text-xs text-slate-400">WhatsApp Numarası</label>
+              <input id="admWhatsapp" value="${esc(state.whatsapp)}" placeholder="905551112233" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" />
+              <p class="text-[11px] text-slate-500 mt-1">Ülke koduyla, boşluksuz. Sabit WhatsApp butonu ve tüm WhatsApp bağlantıları bu numarayı kullanır.</p>
+            </div>
+            <div><label class="text-xs text-slate-400">Yeni Admin Şifresi</label><input id="admPass" value="${esc(state.password)}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+          </div>
+          <div class="mt-5"><label class="text-xs text-slate-400">Üst Rozet (Hero)</label><input id="admBadge" value="${esc(state.heroBadge)}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+          <button onclick="saveGeneral()" class="mt-5 px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Genel Ayarları Kaydet</button>
+        `;
+      } else if (tab === 'pages') {
+        box.innerHTML = `
+          <div class="space-y-4">
+            <h3 class="font-bold text-white text-sm">Menü Görünürlüğü ve İsimleri</h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              ${state.menus.map((m, idx) => `
+                <div class="flex items-center gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800">
+                  <input type="checkbox" ${m.visible ? 'checked' : ''} onchange="state.menus[${idx}].visible = this.checked; saveState();" />
+                  <input value="${esc(m.label)}" onchange="state.menus[${idx}].label = this.value; saveState();" class="flex-1 bg-transparent text-sm text-white focus:outline-none" />
+                </div>
+              `).join('')}
+            </div>
+            <div><label class="text-xs text-slate-400">Ana Sayfa Başlık</label><input id="admHeroTitle" value="${esc(state.heroTitle)}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm" /></div>
+            <div><label class="text-xs text-slate-400">Ana Sayfa Açıklama</label><textarea id="admHeroSub" rows="2" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">${esc(state.heroSubtitle)}</textarea></div>
+            <div><label class="text-xs text-slate-400">Hakkımızda Metni</label><textarea id="admAbout" rows="3" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">${esc(state.aboutText)}</textarea></div>
+            <button onclick="savePages()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Sayfa İçeriklerini Kaydet</button>
+          </div>
+        `;
+      } else if (tab === 'apps') {
+        box.innerHTML = `
+          <div class="space-y-6">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+              <h4 class="text-xs font-bold text-emerald-400 uppercase">+ Yeni Uygulama Ekle</h4>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <input id="newAppName" placeholder="Uygulama Adı" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs" />
+                <input id="newAppCat" placeholder="Kategori (örn: Yapay Zeka & Finans)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs" />
+                <input id="newAppVer" placeholder="Sürüm (örn: v1.0.0)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs" />
+              </div>
+              <input id="newAppPlatform" placeholder="Platform (örn: Android / Google Play)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs" />
+              <input id="newAppUrl" placeholder="Mağaza / İndirme Linki (https://...)" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs" />
+              <textarea id="newAppDesc" rows="2" placeholder="Kısa açıklama" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs"></textarea>
+              <textarea id="newAppPriv" rows="2" placeholder="Bu uygulamaya özel Gizlilik Politikası metni" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs"></textarea>
+              <button onclick="addNewApp()" class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs">Uygulamayı Ekle</button>
+              <p class="text-[11px] text-slate-500">Sıralamadaki ilk uygulama ana sayfada “Öne Çıkan Ürün” olarak gösterilir.</p>
+            </div>
+
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold text-slate-400 uppercase">Mevcut Uygulamalar (${state.apps.length})</h4>
+              ${state.apps.map((app, i) => `
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="font-bold text-white text-sm">${esc(app.name)} <span class="text-xs text-emerald-400">(${esc(app.category)} - ${esc(app.version)})</span></div>
+                    <div class="text-xs text-slate-400">${esc(app.desc)}</div>
+                  </div>
+                  <button onclick="deleteApp(${i})" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-semibold shrink-0">Sil</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'legal') {
+        box.innerHTML = `
+          <div class="space-y-4">
+            <div><label class="text-xs text-slate-400">Genel Gizlilik Politikası</label><textarea id="admGenPriv" rows="4" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">${esc(state.generalPrivacy)}</textarea></div>
+            <div><label class="text-xs text-slate-400">Kullanım Koşulları</label><textarea id="admTerms" rows="4" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm">${esc(state.termsText)}</textarea></div>
+            <button onclick="saveLegal()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Yasal Metinleri Kaydet</button>
+          </div>
+        `;
+      } else if (tab === 'messages') {
+        box.innerHTML = state.messages.length === 0
+          ? `<div class="text-sm text-slate-400">Henüz teklif formundan veya iletişim sayfasından gelen bir mesaj yok.</div>`
+          : state.messages.map(m => `
+              <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <strong class="text-emerald-400">${esc(m.name)}${m.phone ? ' • ' + esc(m.phone) : ''}</strong>
+                  <span class="text-slate-500">${esc(m.date || '')}</span>
+                </div>
+                ${m.projectType ? `<span class="inline-block px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-semibold">${esc(m.projectType)}</span>` : ''}
+                <p class="text-sm text-slate-300 whitespace-pre-line">${esc(m.body)}</p>
+                <div class="flex flex-wrap gap-3 text-[11px] text-slate-500">
+                  ${m.email ? `<span>E-posta: ${esc(m.email)}</span>` : ''}
+                  ${m.source ? `<span>Kaynak: ${esc(m.source)}</span>` : ''}
+                </div>
+              </div>
+            `).join('');
+      }
+    }
+
+    function saveGeneral() {
+      state.brandName = document.getElementById('admBrand').value;
+      state.founderName = document.getElementById('admFounder').value;
+      state.domain = document.getElementById('admDomain').value;
+      state.email = document.getElementById('admEmail').value;
+      state.password = document.getElementById('admPass').value;
+      const wa = document.getElementById('admWhatsapp');
+      if (wa) state.whatsapp = wa.value.replace(/\D/g, '');
+      const badge = document.getElementById('admBadge');
+      if (badge) state.heroBadge = badge.value;
+      saveState();
+      showToast('Genel ayarlar kaydedildi.');
+    }
+
+    function savePages() {
+      state.heroTitle = document.getElementById('admHeroTitle').value;
+      state.heroSubtitle = document.getElementById('admHeroSub').value;
+      state.aboutText = document.getElementById('admAbout').value;
+      saveState();
+      showToast('Sayfa içerikleri güncellendi.');
+    }
+
+    function addNewApp() {
+      const name = document.getElementById('newAppName').value.trim();
+      if (!name) return alert('Uygulama adı giriniz.');
+      state.apps.push({
+        id: Date.now(),
+        name,
+        category: document.getElementById('newAppCat').value.trim() || 'Mobil',
+        platform: document.getElementById('newAppPlatform').value.trim() || '',
+        version: document.getElementById('newAppVer').value || 'v1.0.0',
+        storeUrl: document.getElementById('newAppUrl').value || '#',
+        desc: document.getElementById('newAppDesc').value || '',
+        privacy: document.getElementById('newAppPriv').value || state.generalPrivacy
+      });
+      saveState();
+      switchAdminTab('apps');
+    }
+
+    function deleteApp(idx) {
+      state.apps.splice(idx, 1);
+      saveState();
+      switchAdminTab('apps');
+    }
+
+    function saveLegal() {
+      state.generalPrivacy = document.getElementById('admGenPriv').value;
+      state.termsText = document.getElementById('admTerms').value;
+      saveState();
+      showToast('Yasal metinler güncellendi.');
+    }
+
+    function exportConfig() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'asyazilim-yedek.json';
+      a.click();
+    }
+
+    function importConfig(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = normalizeState(JSON.parse(ev.target.result));
+          saveState();
+          switchAdminTab(currentAdminTab);
+          showToast('Yedek başarıyla yüklendi.');
+        } catch (err) {
+          alert('Yedek dosyası okunamadı. Geçerli bir JSON dosyası seçin.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    renderShell();
+    renderPage();
+    openAdminFromUrl();
+  </script>
+</body>
+</html>
